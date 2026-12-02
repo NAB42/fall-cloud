@@ -1,8 +1,0 @@
-node_modules
-.git
-.data
-.env
-coverage
-*.zip
-README.md
-docs
