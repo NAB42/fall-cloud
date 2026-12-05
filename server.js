@@ -28,7 +28,7 @@ function readBoard(dataFile) {
 
 export function createPlannerServer({
   dataFile = resolve(projectRoot, '.data/whiteboard.json'),
-  staticRoot = projectRoot
+  staticRoot = resolve(projectRoot, 'public')
 } = {}) {
   const app = express();
   const httpServer = createServer(app);
@@ -54,7 +54,7 @@ export function createPlannerServer({
     return board;
   }
 
-  app.get('/whiteboard', (_request, response) => {
+  app.get(/^\/whiteboard$/, (_request, response) => {
     response.json(board);
   });
 

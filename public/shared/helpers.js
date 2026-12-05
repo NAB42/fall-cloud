@@ -1,4 +1,4 @@
-import { STATUS_LABELS, state } from './state.js';
+import { STATUSES, STATUS_LABELS, state } from './state.js';
 
 export function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>\'"]/g, character => ({
@@ -20,6 +20,10 @@ export function dateLabel(
 
 export function formatStatus(status) {
   return STATUS_LABELS[status] || status;
+}
+
+export function getTaskStatus(task) {
+  return [task.stageId, task.status].find(status => STATUSES.includes(status)) || STATUSES[0];
 }
 
 export function pipelineProgress() {

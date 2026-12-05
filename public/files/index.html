@@ -10,7 +10,7 @@
 <body data-page="files">
   <header class="topbar">
     <div class="brand"><span class="brand-mark">F</span><span>Fall Cloud</span></div>
-    <div class="topbar-actions"><span id="save-status" class="save-status">Saved locally</span><button id="reset-data" class="button button-ghost">Reset demo data</button></div>
+    <div class="topbar-actions"></div>
   </header>
   <div class="app-shell">
     <aside class="sidebar">
@@ -27,10 +27,24 @@
     </aside>
     <main class="main-content">
       <div class="page-heading"><div class="pagetop"><p class="eyebrow">Shared resources</p><h1>File drop</h1><p class="muted">Drop files here so everyone can find the latest version.</p></div></div>
-      <article id="drop-zone" class="panel drop-zone"><div class="drop-icon">↑</div><h2>Drop files to upload</h2><p class="muted">or choose files from your computer</p><label class="button button-primary">Choose files<input id="file-input" type="file" multiple hidden></label></article>
-      <article class="panel"><div class="panel-heading"><h2>Shared files</h2><span id="file-total" class="muted"></span></div><div id="file-list" class="file-list"></div></article>
+      <article id="drop-zone" class="panel drop-zone">
+        <div class="drop-icon" aria-hidden="true">↑</div>
+        <h2>Drop files to upload</h2>
+        <p class="muted">Up to 25 MiB per file</p>
+        <button id="choose-files" type="button" class="button button-primary" disabled>Choose files</button>
+        <input id="file-input" type="file" multiple hidden>
+      </article>
+      <article class="panel">
+        <div class="panel-heading">
+          <h2>Shared files</h2>
+          <button id="refresh-files" type="button" class="text-button" disabled>Refresh</button>
+        </div>
+        <p id="file-total" class="muted">Loading files…</p>
+        <p id="file-status" class="muted" role="status"></p>
+        <div id="file-list" class="file-list"></div>
+      </article>
     </main>
   </div>
-  <script type="module" src="../app.js"></script>
+  <script type="module" src="./files.js"></script>
 </body>
 </html>

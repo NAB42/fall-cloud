@@ -27,10 +27,29 @@
     </aside>
     <main class="main-content">
       <div class="page-heading"><div class="pagetop"><p class="eyebrow">Team schedule</p><h1>Calendar</h1><p class="muted">Keep meetings, milestones, and deadlines visible to everyone.</p></div><button class="button button-primary" data-action="new-event">+ Add event</button></div>
-      <div class="calendar-layout"><article class="panel"><div class="calendar-header"><button id="previous-week" class="icon-button" aria-label="Previous week">←</button><h2 id="calendar-label"></h2><button id="next-week" class="icon-button" aria-label="Next week">→</button></div><div id="calendar-grid" class="calendar-grid"></div></article><aside class="panel"><div class="panel-heading"><div><p class="eyebrow">Selected day</p><h2>Schedule</h2></div></div><div id="calendar-events" class="event-list"></div></aside></div>
+      <div class="calendar-layout">
+        <article class="panel">
+          <div class="calendar-header">
+            <button id="previous-week" class="icon-button" aria-label="Previous week">←</button>
+            <h2 id="calendar-label"></h2>
+            <button id="next-week" class="icon-button" aria-label="Next week">→</button>
+          </div>
+          <div id="calendar-grid" class="calendar-grid"></div>
+        </article>
+        <aside class="panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">Selected day</p><h2 id="calendar-selected-date"></h2></div>
+          </div>
+          <h3>Tasks due</h3>
+          <p id="calendar-task-status" class="muted" role="status">Loading shared tasks…</p>
+          <div id="calendar-tasks" class="task-list" hidden></div>
+          <h3>Events</h3>
+          <div id="calendar-events" class="event-list"></div>
+        </aside>
+      </div>
     </main>
   </div>
-  <dialog id="event-dialog"><form method="dialog" id="event-form"><div class="dialog-heading"><h2>Add calendar event</h2><button value="cancel" class="icon-button" aria-label="Close">×</button></div><label>Event title<input name="title" required placeholder="e.g. Team stand-up"></label><div class="form-grid"><label>Date<input name="date" type="date" required></label><label>Time<input name="time" type="time" value="09:00"></label></div><label>Owner<input name="owner" placeholder="Team member"></label><div class="dialog-actions"><button value="cancel" class="button button-ghost">Cancel</button><button value="default" class="button button-primary">Add event</button></div></form></dialog>
-  <script type="module" src="/app.js"></script>
+  <dialog id="event-dialog"><form method="dialog" id="event-form"><div class="dialog-heading"><h2>Add calendar event</h2><button type="button" class="icon-button" data-close-event aria-label="Close">×</button></div><label>Event title<input name="title" required placeholder="e.g. Team stand-up"></label><div class="form-grid"><label>Date<input name="date" type="date" required></label><label>Time<input name="time" type="time" value="09:00"></label></div><label>Owner<input name="owner" placeholder="Team member"></label><div class="dialog-actions"><button type="button" class="button button-ghost" data-close-event>Cancel</button><button type="submit" class="button button-primary">Add event</button></div></form></dialog>
+  <script type="module" src="./calendar.js"></script>
 </body>
 </html>

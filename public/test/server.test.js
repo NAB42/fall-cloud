@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
 import { io as createSocket } from 'socket.io-client';
-import { createPlannerServer } from '../server.js';
+import { createPlannerServer } from '../../server.js';
 
 let dataDirectory;
 let dataFile;

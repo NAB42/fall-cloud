@@ -558,7 +558,7 @@ textarea {
 
 .calendar-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 7px;
 }
 
@@ -571,10 +571,16 @@ textarea {
 }
 
 .calendar-day {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   min-height: 86px;
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 8px;
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
   cursor: pointer;
 }
 
@@ -599,13 +605,24 @@ textarea {
   font-size: 12px;
 }
 
-.day-event {
+.day-event,
+.day-task {
   font-size: 10px;
   color: var(--primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   margin-top: 7px;
+}
+
+.day-task,
+.day-task-count {
+  color: var(--orange-ink);
+}
+
+.day-task-count,
+#calendar-tasks[hidden] {
+  display: none;
 }
 
 .pipeline-summary strong {
@@ -703,9 +720,10 @@ textarea {
   font-size: 23px;
 }
 
-.file-actions button {
-  background: none;
-  color: #9aa6bb;
+.file-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .board-panel {
@@ -726,6 +744,10 @@ textarea {
 }
 
 .board-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
   padding: 13px 20px;
   border-top: 1px solid var(--line);
   font-size: 11px;
@@ -867,8 +889,15 @@ dialog label {
     min-height: 65px;
   }
 
-  .day-event {
+  .day-event,
+  .day-task {
     display: none;
+  }
+
+  .day-task-count {
+    display: block;
+    margin-top: 4px;
+    font-size: 10px;
   }
 
   .form-grid {

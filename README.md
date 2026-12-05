@@ -20,6 +20,14 @@ The main page has a dashboard and whiteboard area where an overview can be shown
 
 ## Run locally
 
-Install dependencies with `npm install`, then start the app with `npm start`. Open `http://localhost:8080` for the dashboard. Tasks, calendar, pipeline, file drop, and whiteboard are linked from the left navigation. Run `npm test` for the whiteboard service checks.
+From the repo root, run `live-server public --port=8080`. You can also install dependencies with `npm ci` and start the local server with `npm start`. Open `http://localhost:8080` and sign in with Google. File Drop and Whiteboard connect to the Firebase project in `public/config.js`. If Google sign-in rejects the local origin, add the loopback hostname you use under Authentication → Settings → Authorized domains in the Firebase Console. Run `npm test` for the legacy local whiteboard service checks.
 
-Planner tasks, events, stages, and file metadata are stored in this browser. Files are not uploaded. Whiteboard content is shared by the local Socket.IO server and saved in `.data/whiteboard.json`. This demo has no authentication and is intended for local use.
+## Firebase setup for File Drop and Whiteboard
+
+1. In the `fall-cloud` Firebase Console, open Storage and check that the default bucket is `fall-cloud.firebasestorage.app`. Create it if prompted. Firebase Storage requires the Blaze plan. If the bucket has a different name, update `storageBucket` in `public/config.js`. [Firebase Storage billing requirements](https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024)
+2. Apply the download CORS configuration with `gcloud storage buckets update gs://fall-cloud.firebasestorage.app --cors-file=storage.cors.json`. This replaces the bucket's CORS settings. Merge existing entries into the file first if the bucket already serves other origins, and add any custom Hosting domain to the origin list. [Cloud Storage CORS setup](https://docs.cloud.google.com/storage/docs/using-cors)
+3. From this directory, deploy the app and rules with `firebase deploy --only hosting,firestore:rules,storage --project fall-cloud`. The first whiteboard save creates `workspaces/whiteboard` in the existing Firestore database. Uploads create objects under `shared-files/` in Storage.
+
+The workspace is shared by all accounts that can sign in to the project. File Drop supports uploads up to 25 MiB per file. Uploaders can remove their own files. The Whiteboard and dashboard preview update as edits are saved. If two people edit the same version, the second editor keeps their draft and can choose which version to use.
+
+If you used the local whiteboard server, copy any notes you want to keep from `.data/whiteboard.json` into the shared board. Reselect any files previously listed by the demo to upload their contents.

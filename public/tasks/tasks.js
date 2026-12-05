@@ -1,4 +1,4 @@
-import { escapeHtml, formatStatus } from '../shared/helpers.js';
+import { escapeHtml, formatStatus, getTaskStatus } from '../shared/helpers.js';
 import { STATUSES } from '../shared/state.js';
 
 const newTaskButton = document.querySelector('[data-action="new-task"]');
@@ -71,8 +71,7 @@ async function loadTasks() {
     const snapshot = await firestore.getDocs(tasksCol);
     tasks = snapshot.docs.map(record => {
       const task = record.data();
-      const stageId = [task.stageId, task.status].find(stage => STATUSES.includes(stage)) || STATUSES[0];
-      return { ...task, id: record.id, stageId };
+      return { ...task, id: record.id, stageId: getTaskStatus(task) };
     });
     renderTasks();
     saveStatus.textContent = 'Synced to Firestore';

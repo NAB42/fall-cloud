@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fall Cloud | Whiteboard</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="whiteboard">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">F</span><span>Fall Cloud</span></div>
+    <div class="topbar-actions"><a class="text-button" href="/dashboard/">Back to dashboard</a></div>
+  </header>
+  <main class="main-content whiteboard-page">
+    <div class="page-heading">
+      <div class="pagetop"><p class="eyebrow">Shared space</p><h1>Whiteboard</h1><p class="muted">Ideas and notes for the team.</p></div>
+    </div>
+    <article class="panel board-panel">
+      <textarea id="whiteboard" aria-label="Shared whiteboard" placeholder="Add an idea or a note…" maxlength="100000" disabled></textarea>
+      <div class="board-footer">
+        <span id="board-status" role="status">Loading shared whiteboard…</span>
+        <button id="save-board" type="button" class="text-button" disabled>Save now</button>
+        <button id="use-shared-board" type="button" class="text-button" hidden>Use shared version</button>
+      </div>
+    </article>
+  </main>
+  <script type="module" src="./whiteboard.js"></script>
+</body>
+</html>

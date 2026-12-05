@@ -1,0 +1,12 @@
+[
+  {
+    "origin": [
+      "https://fall-cloud.web.app",
+      "https://fall-cloud.firebaseapp.com",
+      "http://localhost:8080",
+      "http://127.0.0.1:8080"
+    ],
+    "method": ["GET"],
+    "maxAgeSeconds": 3600
+  }
+]

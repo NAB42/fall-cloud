@@ -1,4 +1,6 @@
-import { state } from '../shared/state.js';
+import { initFileCount } from '../files/files.js';
+import { resetState, state } from '../shared/state.js';
+import { initWhiteboardPreview } from '../whiteboard/whiteboard.js';
 import {
   dateLabel,
   empty,
@@ -33,7 +35,7 @@ export function renderDashboard() {
       new Date(`${event.date}T${event.time || '12:00'}`) >= new Date()
     ).length)
   );
-  setText('#file-count', String(state.files.length));
+  setText('#task-count', openTasks().length || '');
 
   const dueThisWeek = openTasks().filter(task =>
     task.dueDate && task.dueDate <= '2026-10-07'
@@ -60,11 +62,6 @@ export function renderDashboard() {
       .join('') || empty('No upcoming events.');
   }
 
-  const preview = document.querySelector('#whiteboard-preview');
-  if (preview && !preview.textContent) {
-    preview.textContent = state.whiteboard || 'Your team whiteboard is ready for ideas.';
-  }
-
   const date = document.querySelector('#dashboard-date');
   if (date) {
     date.textContent = new Date().toLocaleDateString(undefined, {
@@ -79,4 +76,11 @@ export function renderDashboard() {
 export function initDashboard() {
   renderDashboard();
   window.addEventListener('planner:statechange', renderDashboard);
+  document.querySelector('#reset-data').addEventListener('click', () => {
+    if (window.confirm('Reset all local demo data?')) resetState();
+  });
+  void initFileCount(document.querySelector('#file-count'));
+  void initWhiteboardPreview(document.querySelector('#whiteboard-preview'));
 }
+
+if (document.body.dataset.page === 'dashboard') initDashboard();
