@@ -1,7 +1,7 @@
-import { resetState, state } from '../shared/state.js';
 import { initWhiteboardPreview } from '../whiteboard/whiteboard.js';
 import { summarizePipeline } from '../pipeline/phases.js';
 import { dateKey, empty, eventRow, eventSort, openTasks, taskRow } from '../shared/helpers.js?v=2';
+import { eventLoadError, watchEvents } from '../shared/events.js';
 import { watchPipeline } from '../shared/pipeline.js';
 import { taskLoadError, watchTasks } from '../shared/tasks.js';
 
@@ -33,19 +33,32 @@ function renderTaskSummary(tasks, message = '') {
     .join('') || empty('No open tasks.')) : '';
 }
 
-export function renderDashboard() {
-  document.querySelector('#event-count').textContent = String(state.events.filter(event =>
-    new Date(`${event.date}T${event.time || '12:00'}`) >= new Date()
-  ).length);
+function renderSchedule(events, tasks, message) {
+  const now = new Date();
+  const today = dateKey(now);
+  const currentTime = now.toTimeString().slice(0, 5);
+  const end = new Date(now);
+  end.setDate(end.getDate() + 7);
+  const cutoff = dateKey(end);
+  const inRange = date => date >= today && date < cutoff;
+  const upcomingEvents = (events ?? []).filter(event => inRange(event.date) &&
+    (event.date !== today || !event.time || event.time >= currentTime)
+  );
+  const dueTasks = openTasks(tasks ?? []).filter(task => inRange(task.dueDate)).map(task => ({
+    date: task.dueDate, time: '', task
+  }));
 
-  document.querySelector('#dashboard-events').innerHTML = state.events
-    .slice()
+  document.querySelector('#event-count').textContent = events ? String(upcomingEvents.length) : '—';
+  const status = document.querySelector('#dashboard-event-status');
+  status.textContent = message;
+  status.hidden = !message;
+  document.querySelector('#dashboard-events').innerHTML = [...upcomingEvents, ...dueTasks]
     .sort(eventSort)
     .slice(0, 4)
-    .map(eventRow)
-    .join('') || empty('No upcoming events.');
+    .map(item => item.task ? taskRow(item.task) : eventRow(item))
+    .join('') || (message ? '' : empty('No upcoming events or task deadlines.'));
 
-  document.querySelector('#dashboard-date').textContent = new Date().toLocaleDateString(undefined, {
+  document.querySelector('#dashboard-date').textContent = now.toLocaleDateString(undefined, {
     weekday: 'long',
     month: 'long',
     day: 'numeric',
@@ -54,16 +67,29 @@ export function renderDashboard() {
 }
 
 export function initDashboard() {
-  renderDashboard();
-  window.addEventListener('planner:statechange', renderDashboard);
-  document.querySelector('#reset-data').addEventListener('click', () => {
-    if (window.confirm('Reset all local demo data?')) resetState();
-  });
   void initWhiteboardPreview(document.querySelector('#whiteboard-preview'));
 
   let phases = null;
   let pipelineTasks = null;
   let pipelineMessage = '';
+  let events = null;
+  let eventsMessage = 'Loading shared calendar…';
+  let tasksMessage = 'Loading shared tasks…';
+
+  function updateSchedule() {
+    renderSchedule(events, pipelineTasks, eventsMessage || tasksMessage);
+  }
+
+  updateSchedule();
+  void watchEvents((records, fromCache) => {
+    events = fromCache && !records.length ? null : records;
+    eventsMessage = fromCache ? 'Waiting for live calendar updates…' : '';
+    updateSchedule();
+  }, error => {
+    events = null;
+    eventsMessage = eventLoadError(error);
+    updateSchedule();
+  });
 
   function renderPipelineProgress() {
     const summary = phases && pipelineTasks ? summarizePipeline(phases, pipelineTasks) : null;
@@ -87,15 +113,16 @@ export function initDashboard() {
 
   void watchTasks((tasks, fromCache) => {
     pipelineTasks = fromCache && !tasks.length ? null : tasks;
-    renderTaskSummary(
-      pipelineTasks,
-      fromCache ? 'Waiting for live task updates…' : ''
-    );
+    tasksMessage = fromCache ? 'Waiting for live task updates…' : '';
+    renderTaskSummary(pipelineTasks, tasksMessage);
     renderPipelineProgress();
+    updateSchedule();
   }, error => {
     pipelineTasks = null;
-    renderTaskSummary(null, taskLoadError(error));
+    tasksMessage = taskLoadError(error);
+    renderTaskSummary(null, tasksMessage);
     renderPipelineProgress();
+    updateSchedule();
   });
 }
 

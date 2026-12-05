@@ -12,8 +12,6 @@
   <header class="topbar">
     <div class="brand"><span class="brand-mark">F</span><span>Fall Cloud</span></div>
     <div class="topbar-actions">
-      <span id="save-status" class="save-status">Saved locally</span>
-      <button id="reset-data" class="button button-ghost">Reset demo data</button>
       <button type="button" class="theme-toggle" data-theme-toggle hidden>Dark mode</button>
     </div>
   </header>
@@ -30,7 +28,7 @@
       <div class="sidebar-footer"><span class="avatar">EM</span><div><strong>Team workspace</strong><small>Local demo mode</small></div></div>
     </aside>
     <main class="main-content">
-      <div class="page-heading"><div class="pagetop"><p class="eyebrow">Team schedule</p><h1>Calendar</h1><p class="muted">Keep meetings, milestones, and deadlines visible to everyone.</p></div><button class="button button-primary" data-action="new-event">+ Add event</button></div>
+      <div class="page-heading"><div class="pagetop"><p class="eyebrow">Team schedule</p><h1>Calendar</h1><p class="muted">Keep meetings, milestones, and deadlines visible to everyone.</p></div><button id="new-event" type="button" class="button button-primary" disabled>+ Add event</button></div>
       <div class="calendar-layout">
         <article class="panel">
           <div class="calendar-header">
@@ -48,12 +46,27 @@
           <p id="calendar-task-status" class="muted" role="status">Loading shared tasks…</p>
           <div id="calendar-tasks" class="task-list" hidden></div>
           <h3>Events</h3>
+          <p id="calendar-event-status" class="muted" role="status">Loading shared events…</p>
           <div id="calendar-events" class="event-list"></div>
+          <button id="import-events" type="button" class="text-button" hidden>Share local events</button>
+          <p id="import-event-status" class="muted" role="status"></p>
         </aside>
       </div>
     </main>
   </div>
-  <dialog id="event-dialog"><form method="dialog" id="event-form"><div class="dialog-heading"><h2>Add calendar event</h2><button type="button" class="icon-button" data-close-event aria-label="Close">×</button></div><label>Event title<input name="title" required placeholder="e.g. Team stand-up"></label><div class="form-grid"><label>Date<input name="date" type="date" required></label><label>Time<input name="time" type="time" value="09:00"></label></div><label>Owner<input name="owner" placeholder="Team member"></label><div class="dialog-actions"><button type="button" class="button button-ghost" data-close-event>Cancel</button><button type="submit" class="button button-primary">Add event</button></div></form></dialog>
-  <script type="module" src="./calendar.js?v=2"></script>
+  <dialog id="event-dialog">
+    <form method="dialog" id="event-form">
+      <div class="dialog-heading"><h2>Add calendar event</h2><button type="button" class="icon-button" data-close-event aria-label="Close">×</button></div>
+      <label>Event title<input name="title" required placeholder="e.g. Team stand-up"></label>
+      <div class="form-grid">
+        <label>Date<input name="date" type="date" required></label>
+        <label>Time<input name="time" type="time" value="09:00"></label>
+      </div>
+      <label>Owner<input name="owner" placeholder="Team member"></label>
+      <p id="event-form-status" class="muted" role="status"></p>
+      <div class="dialog-actions"><button type="button" class="button button-ghost" data-close-event>Cancel</button><button id="save-event" type="submit" class="button button-primary">Add event</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="./calendar.js?v=3"></script>
 </body>
 </html>

@@ -26,6 +26,8 @@ From the repo root, deploy Hosting and Firestore rules with `firebase deploy --o
 
 Open Pipeline, choose **Add phase**, and select any prerequisite phases. Use **Assign task** to place an existing task in a phase, then update its status on Tasks. Dashboard progress shows the percentage of phases that are complete.
 
+Events added in Calendar are stored in Firestore and update the Dashboard preview alongside upcoming task deadlines. To share events entered before this change, open Calendar in the browser where you created them and choose **Share local events**. The sample events are excluded from the import.
+
 The workspace is shared by all accounts that can sign in to the project. The Whiteboard and dashboard preview update as edits are saved. If two people edit the same version, the second editor keeps their draft and can choose which version to use.
 
 If you used the local whiteboard server, copy any notes you want to keep from `.data/whiteboard.json` into the shared board.

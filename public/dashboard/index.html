@@ -12,8 +12,6 @@
   <header class="topbar">
     <div class="brand"><span class="brand-mark">F</span><span>Fall Cloud</span></div>
     <div class="topbar-actions">
-      <span id="save-status" class="save-status">Saved locally</span>
-      <button id="reset-data" class="button button-ghost">Reset demo data</button>
       <button type="button" class="theme-toggle" data-theme-toggle hidden>Dark mode</button>
     </div>
   </header>
@@ -31,11 +29,11 @@
     </aside>
     <main class="main-content">
       <section class="dashboard-view">
-        <div class="page-heading"><div class="pagetop"><p id="dashboard-date" class="eyebrow">Thursday, October 1, 2026</p><h1>Good afternoon, team.</h1><p class="muted">Keep the work moving and the whole team in the loop.</p></div><a class="button button-primary" href="/tasks/?new=task">+ New task</a></div>
+        <div class="page-heading"><div class="pagetop"><p id="dashboard-date" class="eyebrow"></p><h1>Good afternoon, team.</h1><p class="muted">Keep the work moving and the whole team in the loop.</p></div><a class="button button-primary" href="/tasks/?new=task">+ New task</a></div>
         <div class="stats-grid">
           <article class="stat-card"><span>Pipeline progress</span><strong id="dashboard-progress">—</strong><div class="progress-track"><i id="dashboard-progress-bar"></i></div><small id="dashboard-stage"></small></article>
           <article class="stat-card"><span>Open tasks</span><strong id="open-task-count">—</strong><small id="overdue-count"></small></article>
-          <article class="stat-card"><span>Upcoming events</span><strong id="event-count">0</strong><small>in the next 7 days</small></article>
+          <article class="stat-card"><span>Upcoming events</span><strong id="event-count">—</strong><small>in the next 7 days</small></article>
         </div>
         <div class="dashboard-grid">
           <article class="panel">
@@ -43,12 +41,16 @@
             <p id="dashboard-task-status" class="muted" role="status">Loading shared tasks…</p>
             <div id="dashboard-tasks" class="task-list"></div>
           </article>
-          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">Next up</p><h2>Calendar</h2></div><a class="text-button" href="/calendar/">Open calendar →</a></div><div id="dashboard-events" class="event-list"></div></article>
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">Next up</p><h2>Calendar</h2></div><a class="text-button" href="/calendar/">Open calendar →</a></div>
+            <p id="dashboard-event-status" class="muted" role="status">Loading shared calendar…</p>
+            <div id="dashboard-events" class="event-list"></div>
+          </article>
         </div>
         <article class="panel whiteboard-preview"><div class="panel-heading"><div><p class="eyebrow">Shared space</p><h2>Whiteboard</h2></div><a class="text-button" href="/whiteboard/">Open whiteboard →</a></div><p id="whiteboard-preview" class="board-copy"></p></article>
       </section>
     </main>
   </div>
-  <script type="module" src="./dashboard.js?v=3"></script>
+  <script type="module" src="./dashboard.js?v=4"></script>
 </body>
 </html>
