@@ -68,7 +68,6 @@ export const seed = {
       owner: 'Everyone'
     }
   ],
-  files: [],
   whiteboard:
     'Ideas for the next team session:\n\n' +
     '• What would make our handoffs smoother?\n' +

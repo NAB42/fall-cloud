@@ -4,15 +4,13 @@ import { initDashboard } from './dashboard/dashboard.js';
 import { initTasks } from './tasks/tasks.js';
 import { initCalendar } from './calendar/calendar.js';
 import { initPipeline } from './pipeline/pipeline.js';
-import { initFiles } from './files/files.js';
 import { initWhiteboardPreview } from './whiteboard/whiteboard.js';
 
 const modules = {
   dashboard: initDashboard,
   tasks: initTasks,
   calendar: initCalendar,
-  pipeline: initPipeline,
-  files: initFiles
+  pipeline: initPipeline
 };
 
 const page = document.body.dataset.page;

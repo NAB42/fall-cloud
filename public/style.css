@@ -276,7 +276,7 @@ small {
 /* Cards and dashboard */
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   margin-bottom: 22px;
 }
@@ -340,15 +340,13 @@ small {
 }
 
 .task-list,
-.event-list,
-.file-list {
+.event-list {
   display: grid;
   gap: 10px;
 }
 
 .task-row,
-.event-row,
-.file-row {
+.event-row {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -357,21 +355,18 @@ small {
 }
 
 .task-row:last-child,
-.event-row:last-child,
-.file-row:last-child {
+.event-row:last-child {
   border-bottom: 0;
 }
 
 .task-row-main,
-.event-row-main,
-.file-row-main {
+.event-row-main {
   min-width: 0;
   flex: 1;
 }
 
 .task-row strong,
-.event-row strong,
-.file-row strong {
+.event-row strong {
   display: block;
   white-space: nowrap;
   overflow: hidden;
@@ -379,8 +374,7 @@ small {
 }
 
 .task-row small,
-.event-row small,
-.file-row small {
+.event-row small {
   display: block;
   margin-top: 4px;
 }
@@ -683,49 +677,7 @@ textarea {
   display: block;
 }
 
-/* File upload and board note */
-.drop-zone {
-  text-align: center;
-  border: 2px dashed #cbd3e4;
-  margin-bottom: 22px;
-  padding: 38px;
-}
-
-.drop-zone.dragging {
-  border-color: var(--primary);
-  background: #f4f5ff;
-}
-
-.drop-icon {
-  display: grid;
-  place-items: center;
-  margin: 0 auto 10px;
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
-  background: #eef0ff;
-  color: var(--primary);
-  font-size: 25px;
-}
-
-.drop-zone h2 {
-  margin: 0 0 6px;
-}
-
-.drop-zone input {
-  display: none;
-}
-
-.file-icon {
-  font-size: 23px;
-}
-
-.file-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
+/* Whiteboard */
 .board-panel {
   padding: 0;
   overflow: hidden;

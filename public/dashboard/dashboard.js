@@ -1,4 +1,3 @@
-import { initFileCount } from '../files/files.js';
 import { resetState, state } from '../shared/state.js';
 import { initWhiteboardPreview } from '../whiteboard/whiteboard.js';
 import {
@@ -79,7 +78,6 @@ export function initDashboard() {
   document.querySelector('#reset-data').addEventListener('click', () => {
     if (window.confirm('Reset all local demo data?')) resetState();
   });
-  void initFileCount(document.querySelector('#file-count'));
   void initWhiteboardPreview(document.querySelector('#whiteboard-preview'));
 }
 
