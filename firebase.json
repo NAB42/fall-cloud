@@ -8,6 +8,42 @@
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
+    ],
+    "redirects": [
+      {
+        "regex": "^/(?:Whiteboard|whiteboard(?:_new)?\\.html|whiteboard/whiteboard(?:_new)?(?:\\.html)?)/?$",
+        "destination": "/whiteboard/",
+        "type": 302
+      }
+    ],
+    "headers": [
+      {
+        "source": "/whiteboard{,/**}",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/tasks{,/,/index.html}",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/404.html",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-store"
+          }
+        ]
+      }
     ]
   }
 }

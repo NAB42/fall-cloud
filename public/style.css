@@ -1,17 +1,47 @@
 :root {
+  color-scheme: light;
   --ink: #17233b;
   --muted: #71809b;
   --line: #e5eaf2;
   --bg: #f6f8fc;
   --card: #fff;
   --primary: #5268dc;
+  --primary-fill: var(--primary);
   --primary-dark: #4054c3;
+  --heading: var(--primary-fill);
+  --accent-tint: #eef0ff;
+  --selected: #f7f8ff;
+  --subtle: #eef1f7;
+  --workspace: rgba(23, 35, 59, 0.065);
   --mint: #e4f7ef;
   --mint-ink: #2f9d73;
   --orange: #fff0dd;
   --orange-ink: #c87828;
   --lavender: #eeedff;
   --lavender-ink: #7469d4;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e9edf8;
+  --muted: #a5b0c6;
+  --line: #394359;
+  --bg: #101522;
+  --card: #1a2232;
+  --primary: #b4bfff;
+  --primary-fill: #5263d3;
+  --primary-dark: #4454bd;
+  --heading: #303e79;
+  --accent-tint: #2a3656;
+  --selected: #242e49;
+  --subtle: #253047;
+  --workspace: #151d2b;
+  --mint: #18372f;
+  --mint-ink: #8ce1bb;
+  --orange: #402e25;
+  --orange-ink: #ffc38b;
+  --lavender: #333151;
+  --lavender-ink: #cec3ff;
 }
 
 * {
@@ -32,19 +62,26 @@ html:not(.auth-ready) body[data-page] { visibility: hidden; }
   display: grid;
   place-items: center;
   padding: 24px;
-  background: linear-gradient(135deg, #f6f8fc 0%, #eef0ff 100%);
+  background: linear-gradient(135deg, var(--bg) 0%, var(--accent-tint) 100%);
 }
 
 .login-card {
   width: min(430px, 100%);
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: 18px;
   padding: 38px;
   box-shadow: 0 20px 60px #263e7814;
 }
 
-.login-brand { margin-bottom: 46px; }
+.login-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 46px;
+}
 .login-card h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: -0.04em; }
 .login-button { width: 100%; justify-content: center; gap: 10px; margin-top: 22px; }
 .google-g { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: #4285f4; font-weight: 800; }
@@ -66,7 +103,7 @@ button {
 /* Layout shells */
 .topbar {
   height: 72px;
-  background: #fff;
+  background: var(--card);
   border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
@@ -88,7 +125,7 @@ button {
   width: 32px;
   height: 32px;
   border-radius: 10px;
-  background: var(--primary);
+  background: var(--primary-fill);
   color: #fff;
 }
 
@@ -117,7 +154,7 @@ button {
 
 .sidebar {
   width: 230px;
-  background: #fff;
+  background: var(--card);
   border-right: 1px solid var(--line);
   padding: 30px 18px;
   display: flex;
@@ -129,7 +166,7 @@ button {
   letter-spacing: 0.1em;
   font-size: 11px;
   font-weight: 800;
-  color: #9aa6bb;
+  color: var(--muted);
   margin: 0 0 8px;
 }
 
@@ -153,13 +190,13 @@ button {
 
 .nav-link:hover,
 .nav-link.active {
-  background: #eef0ff;
+  background: var(--accent-tint);
   color: var(--primary);
 }
 
 .nav-count {
   margin-left: auto;
-  background: #eef0ff;
+  background: var(--accent-tint);
   border-radius: 9px;
   padding: 2px 7px;
   font-size: 11px;
@@ -195,8 +232,8 @@ button {
   width: min(1240px, 100%);
   margin: 24px auto;
   padding: 38px 44px 60px;
-  background: rgba(23, 35, 59, 0.065);
-  border: 1px solid rgba(23, 35, 59, 0.065);
+  background: var(--workspace);
+  border: 1px solid var(--workspace);
   border-radius: 24px;
   box-shadow: 0 8px 24px rgba(23, 35, 59, 0.045);
 }
@@ -219,7 +256,7 @@ button {
   flex: 1;
   padding: 22px 26px;
   border-radius: 16px;
-  background: #5268dc;
+  background: var(--heading);
   color: #fff;
 }
 
@@ -252,7 +289,7 @@ small {
 }
 
 .button-primary {
-  background: var(--primary);
+  background: var(--primary-fill);
   color: #fff;
 }
 
@@ -261,7 +298,7 @@ small {
 }
 
 .button-ghost {
-  background: #fff;
+  background: var(--card);
   color: var(--ink);
   border: 1px solid var(--line);
 }
@@ -271,6 +308,26 @@ small {
   background: none;
   font-weight: 700;
   text-decoration: none;
+}
+
+.theme-toggle {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 7px 10px;
+  background: var(--card);
+  color: var(--primary);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.theme-toggle:hover {
+  background: var(--accent-tint);
+}
+
+.theme-toggle:focus-visible,
+.search-box:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 /* Cards and dashboard */
@@ -303,7 +360,7 @@ small {
 
 .progress-track {
   height: 7px;
-  background: #edf0f6;
+  background: var(--subtle);
   border-radius: 99px;
   overflow: hidden;
   margin: 9px 0 8px;
@@ -404,8 +461,8 @@ small {
 }
 
 .badge.TO-DO {
-  background: #eef1f6;
-  color: #687891;
+  background: var(--subtle);
+  color: var(--muted);
 }
 
 .badge.IN-PROGRESS {
@@ -423,7 +480,7 @@ small {
   margin: 0;
   line-height: 1.7;
   white-space: pre-wrap;
-  color: #53617a;
+  color: var(--ink);
 }
 
 /* Toolbar and forms */
@@ -437,7 +494,7 @@ small {
   display: flex;
   align-items: center;
   gap: 7px;
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: 9px;
   padding: 0 12px;
@@ -458,9 +515,14 @@ textarea {
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 10px;
-  background: #fff;
+  background: var(--card);
   color: var(--ink);
   outline-color: var(--primary);
+}
+
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 
 .toolbar select {
@@ -475,7 +537,7 @@ textarea {
 }
 
 .task-column {
-  background: #eef1f7;
+  background: var(--subtle);
   border-radius: 13px;
   padding: 14px;
   min-height: 250px;
@@ -491,14 +553,14 @@ textarea {
 
 .column-heading span {
   font-size: 12px;
-  background: #fff;
+  background: var(--card);
   border-radius: 8px;
   padding: 3px 7px;
   color: var(--muted);
 }
 
 .column-task {
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 14px;
@@ -572,7 +634,7 @@ textarea {
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 8px;
-  background: #fff;
+  background: var(--card);
   color: var(--ink);
   text-align: left;
   cursor: pointer;
@@ -581,11 +643,11 @@ textarea {
 .calendar-day:hover,
 .calendar-day.selected {
   border-color: var(--primary);
-  background: #f7f8ff;
+  background: var(--selected);
 }
 
 .calendar-day.today .day-number {
-  background: var(--primary);
+  background: var(--primary-fill);
   color: #fff;
 }
 
@@ -626,55 +688,54 @@ textarea {
 
 .pipeline-stages {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
   gap: 12px;
+  list-style: none;
+  padding: 0;
+}
+
+.pipeline-actions,
+.phase-heading,
+.phase-progress {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.phase-heading {
+  justify-content: space-between;
 }
 
 .stage-card {
+  min-width: 0;
   border: 1px solid var(--line);
   border-radius: 11px;
   padding: 15px;
-  cursor: pointer;
-}
-
-.stage-card:hover,
-.stage-card.current {
-  border-color: var(--primary);
-  background: #f9f9ff;
-}
-
-.stage-marker {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 800;
-}
-
-.stage-marker i {
-  display: grid;
-  place-items: center;
-  width: 23px;
-  height: 23px;
-  border-radius: 50%;
-  background: #edf0f6;
-  font-style: normal;
-}
-
-.stage-card.done .stage-marker i,
-.stage-card.current .stage-marker i {
-  background: var(--primary);
-  color: #fff;
 }
 
 .stage-card h3 {
-  font-size: 14px;
-  margin: 14px 0 8px;
+  margin: 0;
 }
 
-.stage-card small {
-  display: block;
+#unassigned-tasks {
+  margin-top: 22px;
+}
+
+.phase-prerequisites {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 0;
+}
+
+dialog .phase-prerequisite {
+  display: flex;
+  align-items: center;
+  margin: 6px 0;
+}
+
+.phase-prerequisite input {
+  width: auto;
 }
 
 /* Whiteboard */
@@ -713,7 +774,7 @@ textarea {
   min-height: 360px;
   border: 0;
   border-radius: 14px;
-  background: #fff;
+  background: var(--card);
 }
 
 /* Modal */
@@ -723,6 +784,8 @@ dialog {
   box-shadow: 0 18px 80px #17233b33;
   padding: 0;
   width: min(480px, calc(100% - 32px));
+  background: var(--card);
+  color: var(--ink);
 }
 
 dialog::backdrop {
@@ -792,15 +855,15 @@ dialog label {
   .stats-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-
-  .pipeline-stages {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 @media (max-width: 640px) {
   .topbar {
     padding: 0 16px;
+  }
+
+  .topbar-actions {
+    gap: 8px;
   }
 
   .topbar-actions .button {

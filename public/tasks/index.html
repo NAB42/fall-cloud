@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fall Cloud | Tasks</title>
-  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../style.css?v=4">
 
   <script type="module" src="../auth.js?v=2"></script>
   <script type="module" src="./tasks.js?v=2"></script>
@@ -15,6 +16,7 @@
     <div class="brand"><span class="brand-mark">F</span><span>Fall Cloud</span></div>
     <div class="topbar-actions">
       <span id="save-status" class="save-status" role="status">Loading tasks…</span>
+      <button type="button" class="theme-toggle" data-theme-toggle hidden>Dark mode</button>
     </div>
   </header>
 
@@ -85,7 +87,7 @@
         </label>
       </div>
 
-      <label>Pipeline stage
+      <label>Status
         <select name="stageId" id="task-stage-options">
           <option value="TO-DO">To-do</option>
           <option value="IN-PROGRESS">In progress</option>

@@ -1,15 +1,9 @@
-import { auth } from '../auth.js';
 import { createId, resetState, saveState, state } from '../shared/state.js';
-import { dateLabel, empty, eventRow, eventSort, escapeHtml, getTaskStatus, taskRow } from '../shared/helpers.js';
+import { dateKey, dateLabel, empty, eventRow, eventSort, escapeHtml, taskRow } from '../shared/helpers.js?v=2';
+import { taskLoadError, watchTasks } from '../shared/tasks.js';
 
 let selectedDate = new Date();
 const tasksByDate = new Map();
-
-function dateKey(date) {
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${date.getFullYear()}-${month}-${day}`;
-}
 
 function getWeekStart(date) {
   const start = new Date(date);
@@ -70,52 +64,32 @@ function renderCalendar() {
     (tasksByDate.get(selectedKey) || []).map(taskRow).join('') || empty('No tasks due.');
 }
 
-async function connectTasks() {
+function connectTasks() {
   const status = document.querySelector('#calendar-task-status');
   const taskList = document.querySelector('#calendar-tasks');
   const taskCount = document.querySelector('#task-count');
 
-  function reportError(error) {
-    console.error('Could not load calendar tasks.', error);
+  void watchTasks((tasks, fromCache) => {
+    tasksByDate.clear();
+    for (const task of tasks) {
+      if (!task.dueDate) continue;
+      const due = tasksByDate.get(task.dueDate) || [];
+      due.push(task);
+      tasksByDate.set(task.dueDate, due);
+    }
+    taskCount.textContent = tasks.length || '';
+    status.textContent = 'Waiting for live task updates…';
+    status.hidden = !fromCache;
+    taskList.hidden = fromCache && !tasks.length;
+    renderCalendar();
+  }, error => {
     tasksByDate.clear();
     taskCount.textContent = '';
-    status.textContent = error.code === 'permission-denied'
-      ? 'Your account does not have permission to read shared tasks.'
-      : 'Could not load shared tasks. Refresh to try again.';
+    status.textContent = taskLoadError(error);
     status.hidden = false;
     taskList.hidden = true;
     renderCalendar();
-  }
-
-  try {
-    await auth.authStateReady();
-    if (!auth.currentUser) return;
-    const { collection, getFirestore, onSnapshot } =
-      await import('https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js');
-    const tasks = collection(getFirestore(auth.app), 'tasks');
-    onSnapshot(tasks, { includeMetadataChanges: true }, snapshot => {
-      tasksByDate.clear();
-      snapshot.forEach(record => {
-        const task = record.data();
-        if (!task.dueDate) return;
-        const due = tasksByDate.get(task.dueDate) || [];
-        due.push({
-          ...task,
-          title: task.title || 'Untitled task',
-          assignee: task.assignee || 'Unassigned',
-          status: getTaskStatus(task)
-        });
-        tasksByDate.set(task.dueDate, due);
-      });
-      taskCount.textContent = snapshot.size || '';
-      status.textContent = 'Waiting for live task updates…';
-      status.hidden = !snapshot.metadata.fromCache;
-      taskList.hidden = snapshot.metadata.fromCache && !snapshot.size;
-      renderCalendar();
-    }, reportError);
-  } catch (error) {
-    reportError(error);
-  }
+  });
 }
 
 function showEventDialog() {
@@ -166,7 +140,7 @@ export function initCalendar() {
 
   renderCalendar();
   window.addEventListener('planner:statechange', renderCalendar);
-  void connectTasks();
+  connectTasks();
 }
 
 if (document.body.dataset.page === 'calendar') initCalendar();

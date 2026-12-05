@@ -18,6 +18,12 @@ export function dateLabel(
   return new Date(`${value}T12:00:00`).toLocaleDateString(undefined, options);
 }
 
+export function dateKey(date) {
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+
 export function formatStatus(status) {
   return STATUS_LABELS[status] || status;
 }
@@ -26,17 +32,13 @@ export function getTaskStatus(task) {
   return [task.stageId, task.status].find(status => STATUSES.includes(status)) || STATUSES[0];
 }
 
-export function pipelineProgress() {
-  const completedTasks = state.tasks.filter(
-    task => task.status === 'COMPLETE'
-  ).length;
-  return state.tasks.length
-    ? Math.round((completedTasks / state.tasks.length) * 100)
-    : 0;
+export function pipelineProgress(tasks) {
+  const completed = tasks.length - openTasks(tasks).length;
+  return tasks.length ? Math.round((completed / tasks.length) * 100) : 0;
 }
 
-export function openTasks() {
-  return state.tasks.filter(task => task.status !== 'COMPLETE');
+export function openTasks(tasks = state.tasks) {
+  return tasks.filter(task => task.status !== 'COMPLETE');
 }
 
 export function eventSort(a, b) {

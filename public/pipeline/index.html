@@ -4,13 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fall Cloud | Pipeline</title>
-  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../style.css?v=4">
   <script type="module" src="../auth.js"></script>
 </head>
 <body data-page="pipeline">
   <header class="topbar">
     <div class="brand"><span class="brand-mark">F</span><span>Fall Cloud</span></div>
-    <div class="topbar-actions"><span id="save-status" class="save-status">Saved locally</span><button id="reset-data" class="button button-ghost">Reset demo data</button></div>
+    <div class="topbar-actions">
+      <button type="button" class="theme-toggle" data-theme-toggle hidden>Dark mode</button>
+    </div>
   </header>
   <div class="app-shell">
     <aside class="sidebar">
@@ -25,11 +28,62 @@
       <div class="sidebar-footer"><span class="avatar">EM</span><div><strong>Team workspace</strong><small>Local demo mode</small></div></div>
     </aside>
     <main class="main-content">
-      <div class="page-heading"><div class="pagetop"><p class="eyebrow">Project progression</p><h1>Pipeline</h1><p class="muted">Move work forward in the order your business needs.</p></div><button class="button button-primary" data-action="new-stage">+ Add stage</button></div>
-      <article class="panel pipeline-panel"><div class="pipeline-summary"><div><span class="eyebrow">Current pipeline</span><h2>Website launch</h2></div><strong id="pipeline-percent">0%</strong></div><div class="progress-track large"><i id="pipeline-bar"></i></div><div id="pipeline-stages" class="pipeline-stages"></div></article>
+      <div class="page-heading">
+        <div class="pagetop"><p class="eyebrow">Project progression</p><h1>Pipeline</h1><p class="muted">Track the work in each phase and see what’s blocking the next one.</p></div>
+        <div class="pipeline-actions">
+          <button id="assign-task" type="button" class="button button-ghost" disabled>Assign task</button>
+          <button id="add-phase" type="button" class="button button-primary" disabled>Add phase</button>
+        </div>
+      </div>
+      <article class="panel pipeline-panel">
+        <div class="pipeline-summary">
+          <div><h2>Project progress</h2><p id="pipeline-total" class="muted"></p></div>
+          <strong id="pipeline-percent">—</strong>
+        </div>
+        <div class="progress-track large"><i id="pipeline-bar"></i></div>
+        <p id="pipeline-task-status" class="muted" role="status">Loading project phases and tasks…</p>
+        <p id="pipeline-empty" class="muted" hidden>Add a phase to start organizing the project.</p>
+        <ol id="pipeline-stages" class="pipeline-stages"></ol>
+      </article>
+      <section id="unassigned-tasks" class="panel" hidden>
+        <div class="panel-heading"><h2>Unassigned tasks</h2><a class="text-button" href="../tasks/">Manage tasks →</a></div>
+        <div id="unassigned-list" class="task-list"></div>
+      </section>
     </main>
   </div>
-  <dialog id="stage-dialog"><form method="dialog" id="stage-form"><div class="dialog-heading"><h2>Add pipeline stage</h2><button value="cancel" class="icon-button" aria-label="Close">×</button></div><label>Stage name<input name="name" required placeholder="e.g. Launch"></label><div class="dialog-actions"><button value="cancel" class="button button-ghost">Cancel</button><button value="default" class="button button-primary">Add stage</button></div></form></dialog>
-  <script type="module" src="app.js"></script>
+  <dialog id="phase-dialog" aria-labelledby="phase-form-heading">
+    <form id="phase-form" method="dialog">
+      <div class="dialog-heading">
+        <h2 id="phase-form-heading">Add phase</h2>
+        <button type="button" class="icon-button" aria-label="Close" data-close-pipeline-dialog>×</button>
+      </div>
+      <label>Phase name<input name="name" required placeholder="e.g. Foundation"></label>
+      <fieldset class="phase-prerequisites">
+        <legend>Prerequisite phases</legend>
+        <div id="prerequisite-options"></div>
+      </fieldset>
+      <p id="phase-message" class="muted" role="status"></p>
+      <div class="dialog-actions">
+        <button type="button" class="button button-ghost" data-close-pipeline-dialog>Cancel</button>
+        <button id="save-phase" type="submit" class="button button-primary">Save phase</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="assign-dialog" aria-labelledby="assign-form-heading">
+    <form id="assign-form" method="dialog">
+      <div class="dialog-heading">
+        <h2 id="assign-form-heading">Assign task to a phase</h2>
+        <button type="button" class="icon-button" aria-label="Close" data-close-pipeline-dialog>×</button>
+      </div>
+      <label>Task<select name="task" required></select></label>
+      <label>Project phase<select name="phase"></select></label>
+      <p id="assignment-message" class="muted" role="status"></p>
+      <div class="dialog-actions">
+        <button type="button" class="button button-ghost" data-close-pipeline-dialog>Cancel</button>
+        <button id="save-assignment" type="submit" class="button button-primary">Save assignment</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="./pipeline.js?v=3"></script>
 </body>
 </html>

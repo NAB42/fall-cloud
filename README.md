@@ -4,11 +4,11 @@ BYU-I ITM 101 Project
 https://fall-cloud.web.app
 
 Our web app plan is to create a consolidated area for small business to plan, collaborate, and stay on the same page with specific pipelines and progressions. Often small businesses struggle because they don't have a centralized location for keeping track of plans and tasks. This app will help address that issue.
-The main page has a dashboard and whiteboard area where an overview can be shown as well as a location for miscellaneous thoughts and ideas. The business using it will be able to customize a specific progression pipeline for their needs. Some features include:
+The main page has a dashboard and whiteboard area where an overview can be shown as well as a location for miscellaneous thoughts and ideas. Some features include:
 
 ~ A shared calendar for employees and employers to use to organize specific events/tasks throughout the day and week.
 
-~ A pipeline map with a progression bar. For greater tasks or projects, this can be used for the different members of the business to keep track of what has been done and what has not. This is especially helpful for businesses that need things do be done in a specific order, and where communication might be lacking. Having this centralized progression map will help people stay on the same page.
+~ A shared project pipeline with an ordered phase map and a progress bar. Assign tasks to phases and set prerequisites to show which phases are blocked. A phase completes when it has at least one task, all its tasks are complete, and all its prerequisites are complete.
 
 ~ Multi-user collaboration. Due to the cloud capabilities, different people will be able to get on and edit/move things around to allow for effective communication and collaboration.
 
@@ -22,7 +22,9 @@ From the repo root, run `live-server public --port=8080`. You can also install d
 
 ## Deploy to Firebase
 
-From the repo root, deploy Hosting and Firestore rules with `firebase deploy --only hosting,firestore:rules --project fall-cloud`. The first whiteboard save creates `workspaces/whiteboard` in the existing Firestore database.
+From the repo root, deploy Hosting and Firestore rules with `firebase deploy --only hosting,firestore:rules --project fall-cloud`. The first whiteboard save creates `workspaces/whiteboard`, and saving the first phase creates `workspaces/pipeline` in the existing Firestore database.
+
+Open Pipeline, choose **Add phase**, and select any prerequisite phases. Use **Assign task** to place an existing task in a phase, then update its status on Tasks. Dashboard progress shows the percentage of phases that are complete.
 
 The workspace is shared by all accounts that can sign in to the project. The Whiteboard and dashboard preview update as edits are saved. If two people edit the same version, the second editor keeps their draft and can choose which version to use.
 
