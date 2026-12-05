@@ -1,4 +1,4 @@
-# fall-cloud
+# PlanIt!
 BYU-I ITM 101 Project
 
 https://fall-cloud.web.app

@@ -85,7 +85,7 @@ export function createPlannerServer({
 export function startServer(port = Number(process.env.PORT) || 8080) {
   const server = createPlannerServer();
   server.httpServer.listen(port, () => {
-    console.log(`Fall Cloud is available at http://localhost:${port}`);
+    console.log(`PlanIt! is available at http://localhost:${port}`);
   });
   return server;
 }
